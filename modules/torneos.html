@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Torneos – Escuela de Pádel</title>
+  <link rel="stylesheet" href="../css/styles.css"/>
+  <link rel="stylesheet" href="../css/nav.css"/>
+  <style>
+    .tipo-robin     { background:var(--azul-suave);  color:var(--azul); }
+    .tipo-americano { background:#eef4ff;             color:#3355aa; }
+    .tipo-mexicano  { background:var(--verde-suave);  color:var(--verde-dark); }
+    .tipo-escalera  { background:var(--amarillo-l);   color:var(--amarillo); }
+    .filtro-tipo-btn { display:flex;flex-direction:column;align-items:center;gap:4px;background:var(--blanco);border:2px solid var(--gris-5);border-radius:12px;padding:8px 6px;cursor:pointer;transition:all var(--trans);font-size:.7rem;font-weight:700;color:var(--gris-3); }
+    .filtro-tipo-btn.active { border-color:var(--azul);color:var(--azul);background:var(--azul-suave); }
+    .filtro-tipo-btn img { width:36px;height:36px;object-fit:contain; }
+  </style>
+</head>
+<body>
+  <header class="app-header-nuevo">
+    <img src="../icons/logo.jpg" alt="Logo" class="header-logo-img">
+    <div class="header-text-block">
+      <div class="header-titulo">Escuela de Pádel</div>
+      <div class="header-subtitulo">— torneos</div>
+    </div>
+  </header>
+  <div class="header-grad-line"></div>
+  <nav class="app-nav-nuevo">
+    <div class="nav-grid-top">
+      <a href="../index.html"   class="nav-btn-nuevo"><img src="../icons/nav/inicio.png"     alt="Inicio"><span>Inicio</span></a>
+      <a href="alumnos.html"    class="nav-btn-nuevo"><img src="../icons/nav/alumnos.png"    alt="Alumnos"><span>Alumnos</span></a>
+      <a href="grupos.html"     class="nav-btn-nuevo"><img src="../icons/nav/grupos.png"     alt="Grupos"><span>Grupos</span></a>
+      <a href="ejercicios.html" class="nav-btn-nuevo"><img src="../icons/nav/ejercicios.png" alt="Ejercicios"><span>Ejercicios</span></a>
+    </div>
+    <div class="nav-grid-bot">
+      <a href="clases.html"       class="nav-btn-nuevo"><img src="../icons/nav/clases.png"       alt="Clases"><span>Clases</span></a>
+      <a href="torneos.html"      class="nav-btn-nuevo"><img src="../icons/nav/torneos.png"      alt="Torneos"><span>Torneos</span></a>
+      <a href="estadisticas.html" class="nav-btn-nuevo"><img src="../icons/nav/estadisticas.png" alt="Stats"><span>Stats</span></a>
+      <a href="cobros.html"       class="nav-btn-nuevo"><img src="../icons/nav/cobros.png"       alt="Cobros"><span>Cobros</span></a>
+    </div>
+    <div class="nav-sep-line"></div>
+  </nav>
+
+  <!-- Vista lista -->
+  <div id="vistaLista">
+    <main class="page-wrapper">
+      <div class="section-header">
+        <h2 class="section-title">🏆 Torneos</h2>
+        <span class="section-count" id="sectionCount">0 torneos</span>
+      </div>
+      <!-- Filtros tipo -->
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:10px;">
+        <button class="filtro-tipo-btn" data-tipo="Round Robin" onclick="setFiltroTipo('Round Robin')">
+          <img src="../icons/nav/tor_robin.png" alt="Round Robin">Round Robin
+        </button>
+        <button class="filtro-tipo-btn" data-tipo="Americano" onclick="setFiltroTipo('Americano')">
+          <img src="../icons/nav/tor_americano.png" alt="Americano">Americano
+        </button>
+        <button class="filtro-tipo-btn" data-tipo="Mexicano" onclick="setFiltroTipo('Mexicano')">
+          <img src="../icons/nav/tor_mexicano.png" alt="Mexicano">Mexicano
+        </button>
+        <button class="filtro-tipo-btn" data-tipo="Escalera" onclick="setFiltroTipo('Escalera')">
+          <img src="../icons/nav/tor_escalera.png" alt="Escalera">Escalera
+        </button>
+      </div>
+      <div style="display:flex;gap:8px;margin-bottom:10px;">
+        <input type="text" id="filtroJugador" placeholder="🔍 Buscar jugador…" oninput="renderLista()"
+          style="flex:1;padding:8px 12px;border:2px solid var(--gris-5);border-radius:var(--radio-sm);font-family:inherit;font-size:.85rem;">
+        <select id="filtroGrupoT" onchange="renderLista()"
+          style="flex:1;padding:8px;border:2px solid var(--gris-5);border-radius:var(--radio-sm);font-family:inherit;font-size:.85rem;">
+          <option value="">Todos los grupos</option>
+        </select>
+      </div>
+      <div class="items-list" id="listaTorneos"></div>
+    </main>
+    <button class="fab" onclick="abrirModal()" title="Nuevo torneo">＋</button>
+  </div>
+
+  <!-- Vista interna torneo -->
+  <div id="vistaTorneo" style="display:none;">
+    <div style="background:var(--negro);color:#fff;padding:12px 16px;position:sticky;top:0;z-index:200;">
+      <div style="display:flex;align-items:center;gap:10px;">
+        <button onclick="volverLista()" style="background:rgba(255,255,255,.15);border:none;color:#fff;border-radius:8px;padding:6px 10px;cursor:pointer;">← Volver</button>
+        <div>
+          <div id="vtNombre" style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:1rem;"></div>
+          <div id="vtTipo"   style="font-size:.75rem;opacity:.7;"></div>
+        </div>
+      </div>
+    </div>
+    <div class="page-wrapper" style="padding-top:12px;">
+      <div id="vtJornadaTabs" class="filter-bar" style="margin-bottom:12px;"></div>
+      <div id="vtContenido"></div>
+    </div>
+  </div>
+
+  <!-- Modal crear/editar torneo -->
+  <div class="modal-overlay" id="tModalOverlay" onclick="cerrarTModalOverlay(event)">
+    <div class="modal-sheet">
+      <div class="modal-handle"></div>
+      <h3 class="modal-title" id="tModalTitle">Nuevo Torneo</h3>
+      <div class="form-group">
+        <label>Nombre *</label>
+        <input type="text" id="tNombre" autocomplete="off"/>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Tipo *</label>
+          <select id="tTipo" onchange="renderInputsParticipantes()">
+            <option>Round Robin</option><option>Americano</option>
+            <option>Mexicano</option><option>Escalera</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Estado</label>
+          <select id="tEstado">
+            <option>Programado</option><option>En curso</option><option>Finalizado</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label>Fecha</label><input type="date" id="tFecha"/></div>
+        <div class="form-group"><label>Hora</label><input type="time" id="tHora"/></div>
+      </div>
+      <div class="form-group">
+        <label>Nº de pistas</label>
+        <input type="number" id="tPistas" min="1" max="4" value="2"/>
+      </div>
+      <div class="form-group">
+        <label>Participantes</label>
+        <div id="tParticipantes"></div>
+      </div>
+      <div class="form-actions">
+        <button class="btn btn-secondary" onclick="cerrarTModal()">Cancelar</button>
+        <button class="btn btn-primary"   onclick="guardarTorneo()">Guardar torneo</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast"></div>
+  <script src="../data/store.js"></script>
+  <script src="torneos.js"></script>
+</body>
+</html>

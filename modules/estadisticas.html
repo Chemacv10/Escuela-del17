@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Estadísticas – Escuela de Pádel</title>
+  <link rel="stylesheet" href="../css/styles.css"/>
+  <link rel="stylesheet" href="../css/nav.css"/>
+  <style>
+    .periodo-btn { display:flex;flex-direction:column;align-items:center;gap:4px;background:var(--blanco);border:2px solid var(--gris-5);border-radius:12px;padding:8px 4px;cursor:pointer;font-size:.68rem;font-weight:700;color:var(--gris-3);transition:all var(--trans); }
+    .periodo-btn.active { border-color:var(--azul);color:var(--azul);background:var(--azul-suave); }
+    .periodo-btn img { width:38px;height:38px;object-fit:contain; }
+    .tab-stats-btn { padding:8px 14px;border:none;background:transparent;font-family:inherit;font-size:.82rem;font-weight:700;color:var(--gris-3);cursor:pointer;border-bottom:3px solid transparent;transition:all var(--trans);white-space:nowrap; }
+    .tab-stats-btn.active { color:var(--azul);border-bottom-color:var(--azul); }
+    .stats-section { padding-top:4px; }
+  </style>
+</head>
+<body>
+  <header class="app-header-nuevo">
+    <img src="../icons/logo.jpg" alt="Logo" class="header-logo-img">
+    <div class="header-text-block">
+      <div class="header-titulo">Escuela de Pádel</div>
+      <div class="header-subtitulo">— estadísticas</div>
+    </div>
+  </header>
+  <div class="header-grad-line"></div>
+  <nav class="app-nav-nuevo">
+    <div class="nav-grid-top">
+      <a href="../index.html"   class="nav-btn-nuevo"><img src="../icons/nav/inicio.png"     alt="Inicio"><span>Inicio</span></a>
+      <a href="alumnos.html"    class="nav-btn-nuevo"><img src="../icons/nav/alumnos.png"    alt="Alumnos"><span>Alumnos</span></a>
+      <a href="grupos.html"     class="nav-btn-nuevo"><img src="../icons/nav/grupos.png"     alt="Grupos"><span>Grupos</span></a>
+      <a href="ejercicios.html" class="nav-btn-nuevo"><img src="../icons/nav/ejercicios.png" alt="Ejercicios"><span>Ejercicios</span></a>
+    </div>
+    <div class="nav-grid-bot">
+      <a href="clases.html"       class="nav-btn-nuevo"><img src="../icons/nav/clases.png"       alt="Clases"><span>Clases</span></a>
+      <a href="torneos.html"      class="nav-btn-nuevo"><img src="../icons/nav/torneos.png"      alt="Torneos"><span>Torneos</span></a>
+      <a href="estadisticas.html" class="nav-btn-nuevo"><img src="../icons/nav/estadisticas.png" alt="Stats"><span>Stats</span></a>
+      <a href="cobros.html"       class="nav-btn-nuevo"><img src="../icons/nav/cobros.png"       alt="Cobros"><span>Cobros</span></a>
+    </div>
+    <div class="nav-sep-line"></div>
+  </nav>
+
+  <main class="page-wrapper">
+    <div class="section-header">
+      <h2 class="section-title">📊 Estadísticas</h2>
+    </div>
+
+    <!-- Período -->
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:14px;">
+      <button class="periodo-btn" data-periodo="semana"    onclick="setPeriodo('semana')">
+        <img src="../icons/nav/per_semana.png" alt="Semana">Semana
+      </button>
+      <button class="periodo-btn active" data-periodo="mes" onclick="setPeriodo('mes')">
+        <img src="../icons/nav/per_mes.png" alt="Mes">Mes
+      </button>
+      <button class="periodo-btn" data-periodo="trimestre" onclick="setPeriodo('trimestre')">
+        <img src="../icons/nav/per_trimestre.png" alt="Trimestre">Trimestre
+      </button>
+      <button class="periodo-btn" data-periodo="anio"      onclick="setPeriodo('anio')">
+        <img src="../icons/nav/per_anio.png" alt="Año">Año
+      </button>
+    </div>
+
+    <!-- Tabs -->
+    <div style="display:flex;gap:0;border-bottom:2px solid var(--gris-5);margin-bottom:12px;overflow-x:auto;">
+      <button class="tab-stats-btn active" data-tab="general"    onclick="setTabStats('general')">General</button>
+      <button class="tab-stats-btn"        data-tab="alumnos"    onclick="setTabStats('alumnos')">Alumnos</button>
+      <button class="tab-stats-btn"        data-tab="grupos"     onclick="setTabStats('grupos')">Grupos</button>
+      <button class="tab-stats-btn"        data-tab="ejercicios" onclick="setTabStats('ejercicios')">Ejercicios</button>
+      <button class="tab-stats-btn"        data-tab="clases"     onclick="setTabStats('clases')">Clases</button>
+      <button class="tab-stats-btn"        data-tab="torneos"    onclick="setTabStats('torneos')">Torneos</button>
+    </div>
+
+    <div id="stats_general"    class="stats-section"></div>
+    <div id="stats_alumnos"    class="stats-section" style="display:none"></div>
+    <div id="stats_grupos"     class="stats-section" style="display:none"></div>
+    <div id="stats_ejercicios" class="stats-section" style="display:none"></div>
+    <div id="stats_clases"     class="stats-section" style="display:none"></div>
+    <div id="stats_torneos"    class="stats-section" style="display:none"></div>
+  </main>
+
+  <div id="toast"></div>
+  <script src="../data/store.js"></script>
+  <script src="estadisticas.js"></script>
+</body>
+</html>
